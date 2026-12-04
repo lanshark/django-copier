@@ -1,6 +1,6 @@
 repos:
     - repo: https://github.com/djlint/djLint
-      rev: v1.54.2
+      rev: v1.54.5
       hooks:
           - id: djlint-reformat-django
           - id: djlint-django
