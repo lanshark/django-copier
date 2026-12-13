@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## Next Release
 
+- Publish reusable apps to PyPI with signed attestations (PEP 740, #106): the
+  generated `release.yml` now uses `pypa/gh-action-pypi-publish` instead of
+  `uv publish`, and builds in a separate job without publishing permissions.
+  The trusted publisher setup on PyPI is unchanged. The generated README notes
+  that a local `publish` doesn't create attestations.
+
 ## 2026-12-12: Release-2026.12.12.01
 
 - Update pinned versions in generated projects: Mailpit v1.31 to v1.35,
