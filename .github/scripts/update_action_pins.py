@@ -1,9 +1,10 @@
 """Bump pinned `uses:` GitHub Actions versions to their latest release tag.
 
-Scans `.github/workflows/` and `template/.github/workflows/` for `uses:
-owner/repo@ref` lines and rewrites each ref to the highest semver tag
-published by that action's repository, leaving local (`./`) and
-`docker://` references untouched. Copier's conditionally-named template
+Scans `template/.github/workflows/` for `uses: owner/repo@ref` lines and
+rewrites each ref to the highest semver tag published by that action's
+repository, leaving local (`./`) and `docker://` references untouched.
+This repo's own `.github/workflows/` is left to Dependabot, which can't
+read the template's files: Copier's conditionally-named template
 workflow files (e.g. `{% if ... %}build.yml{% endif %}`) don't end in
 `.yml`, so files are discovered by directory rather than by extension.
 
@@ -26,7 +27,7 @@ logger = logging.getLogger(__name__)
 USES_RE = re.compile(
     r"^(?P<prefix>\s*(?:-\s*)?uses:\s*)(?P<repo>[\w.-]+/[\w.-]+)@(?P<ref>\S+)"
 )
-TARGET_DIRS = [Path(".github/workflows"), Path("template/.github/workflows")]
+TARGET_DIRS = [Path("template/.github/workflows")]
 
 
 def find_workflow_files() -> list[Path]:
@@ -48,7 +49,7 @@ def find_pinned_repos(files: list[Path]) -> set[str]:
             if match is None:
                 continue
             repo = match.group("repo")
-            if repo.startswith("./") or repo.startswith("docker:"):
+            if repo.startswith(("./", "docker:")):
                 continue
             repos.add(repo)
     return repos
