@@ -2,6 +2,9 @@
 name = "{{ project_slug }}"
 version = "0.1.0"
 description = "{{ project_name }}"
+{% if project_type == 'reusable_app' %}
+readme = "README.md"
+{% endif %}
 {% if author_name or author_email %}
 authors = [
     { name = "{{ author_name }}", email = "{{ author_email }}" },

@@ -9,6 +9,8 @@ All notable changes to this project are documented in this file.
   `uv publish`, and builds in a separate job without publishing permissions.
   The trusted publisher setup on PyPI is unchanged. The generated README notes
   that a local `publish` doesn't create attestations.
+- Set `readme` in the generated reusable app's `pyproject.toml`, so its PyPI
+  page shows the README instead of a blank description.
 
 ## 2026-12-12: Release-2026.12.12.01
 
