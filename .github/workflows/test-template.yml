@@ -123,6 +123,9 @@ jobs:
 
             - name: Install uv
               uses: astral-sh/setup-uv@v10.4.2
+              with:
+                  # The default globs match nothing in this repo.
+                  cache-dependency-glob: "template/pyproject.toml.jinja"
 
             - name: Set up Python
               run: uv python install 3.12 3.13 3.14
@@ -336,6 +339,9 @@ jobs:
 
             - name: Install uv
               uses: astral-sh/setup-uv@v10.4.2
+              with:
+                  # The default globs match nothing in this repo.
+                  cache-dependency-glob: "template/pyproject.toml.jinja"
 
             - name: Set up Python
               run: uv python install 3.12 3.13 3.14
