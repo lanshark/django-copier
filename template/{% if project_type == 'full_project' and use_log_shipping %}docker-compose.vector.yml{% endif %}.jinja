@@ -21,7 +21,7 @@ name: vector
 
 services:
     vector:
-        image: timberio/vector:0.60.0-alpine
+        image: timberio/vector:0.63.0-alpine
         restart: unless-stopped
         volumes:
             - ${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock:ro

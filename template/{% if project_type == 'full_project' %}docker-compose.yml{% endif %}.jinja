@@ -22,7 +22,7 @@ services:
     mailpit:
         # Dev-only SMTP catcher: web/worker send mail to it instead of a real relay.
         # Web UI at http://localhost:8025 shows everything sent.
-        image: axllent/mailpit:v1.31
+        image: axllent/mailpit:v1.35
         healthcheck:
             test: ["CMD", "/mailpit", "readyz"]
             interval: 15s
