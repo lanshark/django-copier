@@ -25,6 +25,10 @@ jobs:
 
             - name: Install uv
               uses: astral-sh/setup-uv@v10.4.2
+              with:
+                  # Nothing here is worth caching, and the default cache key
+                  # needs a Python manifest this repo doesn't have.
+                  enable-cache: false
 
             - name: Autoupdate this repo's pre-commit config
               run: uv tool run pre-commit autoupdate

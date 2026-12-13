@@ -14,6 +14,10 @@ All notable changes to this project are documented in this file.
   `update_action_pins.py` now only bumps actions in
   `template/.github/workflows/`. The job also updates this repo's own
   `.pre-commit-config.yaml`, which nothing kept current before.
+- Fix the `setup-uv` "No file matched" cache warning in this repo's
+  workflows: `test-template.yml` now keys its uv cache on
+  `template/pyproject.toml.jinja`, so it refreshes when the template's
+  dependencies change, and `pre-commit-autoupdate.yml` no longer caches.
 
 ## 2026-11-28: Release-2026.11.28.03
 
