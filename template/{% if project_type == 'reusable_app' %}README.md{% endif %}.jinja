@@ -60,6 +60,11 @@ The bundled `example/` project installs this app so you can try it end to end:
 {{ runner_cmd }} publish     # build + upload to PyPI (uv publish)
 ```
 
+Pushing a `v*.*.*` tag publishes through `.github/workflows/release.yml` instead, using
+[trusted publishing](https://docs.pypi.org/trusted-publishers/). Only those releases
+carry signed [attestations](https://docs.pypi.org/attestations/) showing which
+repository and workflow built them; a local `{{ runner_cmd }} publish` doesn't create any.
+
 ## License
 
 {% if open_source_license == "None" %}
