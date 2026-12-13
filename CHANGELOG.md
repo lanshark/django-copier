@@ -21,6 +21,11 @@ All notable changes to this project are documented in this file.
 - `test-template.yml`'s "Validate vector.yaml" step now runs the Vector image
   pinned in the rendered `docker-compose.vector.yml` instead of its own
   hardcoded copy of the version, so a bump to the template is what CI tests.
+- `pre-commit-autoupdate.yml` now also bumps the Docker images pinned to a
+  specific release in the template's compose files (currently Mailpit,
+  Vector, and VictoriaLogs), via a new `update_image_pins.py`. It stays
+  within each image's major version; `redis`, `caddy`, and `node` major
+  versions, and the Postgres and Python choices, are still updated by hand.
 
 ## 2026-11-28: Release-2026.11.28.03
 
