@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## Next Release
 
+## 2026-12-12: Release-2026.12.12.01
+
+- Update pinned versions in generated projects: Mailpit v1.31 to v1.35,
+  Vector 0.60.0 to 0.63.0, VictoriaLogs v1.53.0 to v1.56.0, `setup-uv`
+  v10.4.0 to v10.4.2, and the djLint (v1.54.8) and ruff (v0.17.7)
+  pre-commit hooks. If you run the VictoriaLogs stack, back up its data
+  volume before upgrading; only a fresh install was tested.
 - Remove the `uv` and `docker` entries from this repo's `dependabot.yml`.
   Both kept failing on their weekly runs because the repo has no root Python
   manifest and the template's Dockerfile has a Copier-templated path that
