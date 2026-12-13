@@ -18,6 +18,9 @@ All notable changes to this project are documented in this file.
   workflows: `test-template.yml` now keys its uv cache on
   `template/pyproject.toml.jinja`, so it refreshes when the template's
   dependencies change, and `pre-commit-autoupdate.yml` no longer caches.
+- `test-template.yml`'s "Validate vector.yaml" step now runs the Vector image
+  pinned in the rendered `docker-compose.vector.yml` instead of its own
+  hardcoded copy of the version, so a bump to the template is what CI tests.
 
 ## 2026-11-28: Release-2026.11.28.03
 

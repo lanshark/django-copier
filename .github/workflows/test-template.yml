@@ -270,6 +270,8 @@ jobs:
                   docker run --rm -v "$(pwd)/Caddyfile:/etc/caddy/Caddyfile:ro"
                   caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile
 
+            # Uses the image pinned in the rendered compose file, so a version bump
+            # there is what gets tested.
             - name: Validate vector.yaml
               if: startsWith(matrix.name, 'with-log-shipping')
               working-directory: ${{ github.workspace }}/../rendered-${{ matrix.name }}
@@ -280,7 +282,7 @@ jobs:
               run: >
                   docker run --rm -e VICTORIALOGS_ENDPOINT -e VICTORIALOGS_USER -e VICTORIALOGS_PASSWORD
                   -v "$(pwd)/vector.yaml:/etc/vector/vector.yaml:ro"
-                  timberio/vector:0.60.0-alpine validate
+                  "$(docker compose -f docker-compose.vector.yml config --images)" validate
                   --dangerously-allow-env-var-interpolation --no-environment
                   /etc/vector/vector.yaml
 
