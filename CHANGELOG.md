@@ -9,6 +9,11 @@ All notable changes to this project are documented in this file.
   manifest and the template's Dockerfile has a Copier-templated path that
   Dependabot can't read. Dependabot now only updates the GitHub Actions in
   `.github/workflows/`, still weekly.
+- Run this repo's `pre-commit-autoupdate.yml` weekly (Mondays, 02:15 UTC)
+  instead of nightly, and stop it overlapping with Dependabot:
+  `update_action_pins.py` now only bumps actions in
+  `template/.github/workflows/`. The job also updates this repo's own
+  `.pre-commit-config.yaml`, which nothing kept current before.
 
 ## 2026-11-28: Release-2026.11.28.03
 

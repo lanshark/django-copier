@@ -1,11 +1,11 @@
-# Nightly: bump the template's pre-commit hook revs and every pinned
-# GitHub Actions version in .github/workflows/ and
-# template/.github/workflows/, then open a PR if anything changed.
+# Weekly: bump the pre-commit hook revs (this repo's and the template's) and
+# every pinned GitHub Actions version in template/.github/workflows/, then
+# open a PR if anything changed. Dependabot handles .github/workflows/.
 name: Dependency auto-update
 
 on:
     schedule:
-        - cron: "15 2 * * *"
+        - cron: "15 2 * * 1" # Mondays, 02:15 UTC
     workflow_dispatch: # to trigger manually
 
 permissions:
@@ -26,10 +26,13 @@ jobs:
             - name: Install uv
               uses: astral-sh/setup-uv@v10.4.2
 
+            - name: Autoupdate this repo's pre-commit config
+              run: uv tool run pre-commit autoupdate
+
             - name: Autoupdate template's pre-commit config
               run: uv tool run pre-commit autoupdate --config template/.pre-commit-config.yaml
 
-            - name: Update pinned GitHub Actions versions
+            - name: Update template's pinned GitHub Actions versions
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: python3 .github/scripts/update_action_pins.py
@@ -37,26 +40,17 @@ jobs:
             - name: Create Pull Request
               uses: peter-evans/create-pull-request@v8.1.3
               with:
-                  # The default GITHUB_TOKEN can't push changes to files under
-                  # .github/workflows/ at all (a hardcoded GitHub restriction,
-                  # regardless of the permissions: block above) - and this job's
-                  # own update_action_pins.py step modifies exactly those files,
-                  # so almost every real run would hit that. Separately, even if
-                  # it could push, a PR opened with the default GITHUB_TOKEN can't
-                  # trigger other workflows (GitHub's own anti-recursion rule),
-                  # so test-template.yml's `pull_request:` trigger would never run
-                  # on it either. AUTOUPDATE_PAT (a personal access token scoped
-                  # to this repo, Contents + Pull requests read/write, set as a
-                  # repo secret) sidesteps both at once. A prior attempt at this
-                  # fix (#85) used a secret named WORKFLOW_UPDATE_TOKEN that was
-                  # never actually created, so every scheduled run since then
-                  # failed with "Input 'token' not supplied" - confirmed by
-                  # inspecting the failed runs' logs before reusing the same
-                  # approach under this name instead.
+                  # A PR opened with the default GITHUB_TOKEN can't trigger other
+                  # workflows (GitHub's own anti-recursion rule), so
+                  # test-template.yml's `pull_request:` trigger would never run on
+                  # it. AUTOUPDATE_PAT is a personal access token scoped to this
+                  # repo (Contents + Pull requests read/write), set as a repo
+                  # secret.
                   token: ${{ secrets.AUTOUPDATE_PAT }}
                   branch: update/dependency-autoupdate
-                  title: Auto-update pre-commit hooks and GitHub Actions
-                  commit-message: Auto-update pre-commit hooks and GitHub Actions
+                  title: Auto-update pre-commit hooks and template GitHub Actions
+                  commit-message: Auto-update pre-commit hooks and template GitHub Actions
                   body: >-
-                      Update the template's pre-commit hook revs and pinned GitHub
-                      Actions versions to their latest releases.
+                      Update this repo's and the template's pre-commit hook revs,
+                      and the template's pinned GitHub Actions versions, to their
+                      latest releases.
